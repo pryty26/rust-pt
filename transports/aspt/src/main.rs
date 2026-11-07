@@ -51,22 +51,21 @@
 #![deny(clippy::pedantic)] // This is not in Arti
 //! <!-- @@ end lint list
 
-
 //! Welcome to the official example of rust-pt!
 //! ヾ(•ω•`)o
 // this is an example, so code quality doesn't matter
 #![allow(clippy::missing_docs_in_private_items)]
 #![allow(clippy::print_stdout)]
-use tokio::net::TcpListener;
-use tokio::{io::copy_bidirectional, net::TcpStream};
 use pt_config::configs::{
     core::ConfigKey,
     keys::{ClientKey, CommonKey, ServerKey},
 };
-use pt_core::{OrProdKind, prelude::*};
 use pt_core::socks::core::SocksConn;
+use pt_core::{OrProdKind, prelude::*};
 use pt_err::PtError;
 use std::collections::HashSet;
+use tokio::net::TcpListener;
+use tokio::{io::copy_bidirectional, net::TcpStream};
 // Note: Do not use `pt_tracing::PtTracing`
 // use prelude instead
 use pt_tracing::{SEVERITY, prelude::*};

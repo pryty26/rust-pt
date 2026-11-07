@@ -1,10 +1,10 @@
 [workspace]
 members = [
-    #"rust_pt/pt_err",
-    #"rust_pt/pt_tracing",
-    #"rust_pt/pt_config",
+    "rust_pt/pt_err",
+    "rust_pt/pt_tracing",
+    "rust_pt/pt_config",
     "rust_pt/pt_core",
-    #"transports/aspt",
+    "transports/aspt",
 ]
 resolver = "2"
 

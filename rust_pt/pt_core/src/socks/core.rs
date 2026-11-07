@@ -41,12 +41,12 @@ pub enum SocksVer {
 /// use anyhow::Result;
 /// use tokio::net::{TcpListener, TcpStream};
 /// use tokio::io::copy_bidirectional;
-/// 
+///
 /// #[tokio::main]
 /// async fn main() -> Result<()> {
 ///     let listener = TcpListener::bind("127.0.0.1:9050").await?;
 ///     let (mut client, _) = listener.accept().await?;
-/// 
+///
 ///     // In production, you may need `loop` and `tokio::spawn`
 ///     let mut conn = SocksConn::builder();
 ///     conn.handle_connect(&mut client).await?;

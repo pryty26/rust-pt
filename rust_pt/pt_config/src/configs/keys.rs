@@ -24,7 +24,7 @@ use url::Url;
 /// PTs SHOULD ignore PT names that it does not recognize.
 /// So using String is acceptable, since we won't validate it.
 pub type PtTransportName = String;
-use crate::variable::{CURRENT_TRANSPORT_VER, SCHEMES};
+use crate::variable::CURRENT_TRANSPORT_VER;
 
 /// `RawCommonKey` is used to validate that the config is valid
 #[derive(Debug, Deserialize)]
@@ -206,7 +206,7 @@ pub struct ClientKey {
 
 /// Validate a proxy Url
 /// checks that the provided proxy URL:
-/// - Uses a supported scheme (`socks5`, `socks4a`, or `http`).
+/// - Uses a supported scheme
 /// - Has a valid host and port.
 /// - Has no query parameters or fragments.
 /// - Has valid credentials for the specified scheme.
@@ -219,7 +219,7 @@ pub struct ClientKey {
 ///
 /// # Errors
 /// Returns `ClientKeyConfigError::InvalidTOR_PT_PROXY` if:
-/// - The URL scheme is not supported (`socks5`, `socks4a`, or `http`).
+/// - The URL scheme is not supported
 /// - The URL contains a query string or fragment.
 /// - The URL has a non-empty path (except for `http` scheme with path `/`).
 /// - The URL is missing a port.
@@ -233,16 +233,6 @@ pub struct ClientKey {
 /// this function is taken from ptrs and we changed it slighly
 #[allow(clippy::collapsible_if)]
 pub fn validate_proxy_url(spec: &Url) -> Result<(), ClientKeyConfigError> {
-    if !SCHEMES.contains(&spec.scheme()) {
-        return Err(ClientKeyConfigError::InvalidTOR_PT_PROXY {
-            message: format!(
-                "proxy URI has invalid scheme: {0} \n You should use: {1}",
-                spec.scheme(),
-                SCHEMES.join(", ")
-            ),
-        });
-    }
-
     // when spec = http the path defaults to "/" instead of empty -_-
     if !spec.path().is_empty() {
         if !(spec.scheme() == "http" && spec.path() == "/") {
@@ -303,6 +293,7 @@ pub fn validate_proxy_url(spec: &Url) -> Result<(), ClientKeyConfigError> {
                 });
             }
         },
+        "http" => {},
         _ => {
             return Err(ClientKeyConfigError::InvalidTOR_PT_PROXY {
                 message: format!("proxy URI has invalid scheme: {}", spec.scheme()),
