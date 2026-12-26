@@ -41,5 +41,6 @@ history.*
 .idea/
 tor-data
 torrc
+transports/reality-pt/
 Thumbs.db
 /target/
